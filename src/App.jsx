@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Projects from './pages/Projects.jsx';
 import Blog from './pages/Blog.jsx';
+import Contact from './pages/Contact.jsx';
 import BlogPost from './pages/BlogPost.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { posts } from './data/blog.js';
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/contact" element={<Contact />} />
 
           {/* Old URLs from the plain-HTML version keep working */}
           <Route path="/index.html" element={<Navigate to="/" replace />} />

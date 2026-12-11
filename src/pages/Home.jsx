@@ -3,7 +3,6 @@ import Reveal from '../components/Reveal.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import Skills from '../components/Skills.jsx';
 import BlogCard from '../components/BlogCard.jsx';
-import { LinkedInIcon } from '../components/Icons.jsx';
 import { projects } from '../data/projects.jsx';
 import { posts } from '../data/blog.js';
 
@@ -29,10 +28,10 @@ export default function Home() {
             <h2 className="hero-subtitle">AI Engineer Student</h2>
             <p className="hero-tagline">Building AI solutions that make a real impact on everyday life</p>
             <div className="hero-buttons">
-              <Link to="/#projects" className="btn btn-primary">
+              <Link to="/projects" className="btn btn-primary">
                 View Projects
               </Link>
-              <Link to="/#contact" className="btn btn-secondary">
+              <Link to="/contact" className="btn btn-secondary">
                 Get in Touch
               </Link>
             </div>
@@ -124,31 +123,6 @@ export default function Home() {
             <Link to="/blog" className="btn btn-secondary">
               View all blog posts →
             </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="contact">
-        <div className="container">
-          <Reveal as="h2" className="section-title">
-            Get In Touch
-          </Reveal>
-          <Reveal>
-            <p className="contact-description">
-              Have a question or want to work together? Send me a message on LinkedIn!
-            </p>
-            <div className="contact-cta">
-              <a
-                href="https://www.linkedin.com/in/daan-hertveldt-504a9a359/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-icon"
-              >
-                <LinkedInIcon />
-                Message me on LinkedIn
-              </a>
-            </div>
           </Reveal>
         </div>
       </section>

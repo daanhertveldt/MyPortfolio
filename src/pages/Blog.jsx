@@ -16,7 +16,7 @@ export default function Blog() {
       <section className="hero page-hero">
         <div className="container page-hero-content">
           <h1 className="hero-title">Blog</h1>
-          <p className="hero-tagline">Thoughts on AI, machine learning, and technology</p>
+          <p className="hero-tagline">Thoughts on AI, technology, and other things</p>
         </div>
       </section>
 

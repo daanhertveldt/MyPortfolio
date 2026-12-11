@@ -4,42 +4,17 @@ import { useTheme } from '../hooks/useTheme.js';
 import { MoonIcon, SunIcon } from './Icons.jsx';
 
 const links = [
-  { label: 'Home', to: '/#home', section: 'home' },
-  { label: 'About', to: '/#about', section: 'about' },
+  { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
   { label: 'Blog', to: '/blog' },
-  { label: 'Contact', to: '/#contact', section: 'contact' },
+  { label: 'Contact', to: '/contact' },
 ];
-
-function useActiveSection(enabled) {
-  const [active, setActive] = useState('home');
-
-  useEffect(() => {
-    if (!enabled) return;
-    const onScroll = () => {
-      const y = window.scrollY + 120;
-      let current = 'home';
-      for (const { section } of links) {
-        const el = section && document.getElementById(section);
-        if (el && el.offsetTop <= y) current = section;
-      }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [enabled]);
-
-  return active;
-}
 
 export default function Navbar() {
   const { theme, toggle } = useTheme();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const onHome = pathname === '/';
-  const activeSection = useActiveSection(onHome);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -50,8 +25,8 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const isActive = (link) =>
-    link.section ? onHome && activeSection === link.section : pathname.startsWith(link.to);
+  // A link is active on its own page, and on pages below it (e.g. /blog/some-post).
+  const isActive = (link) => (link.to === '/' ? pathname === '/' : pathname.startsWith(link.to));
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
@@ -67,7 +42,7 @@ export default function Navbar() {
           <span></span>
         </button>
 
-        <Link to="/#home" className="logo" aria-label="Daan Hertveldt, home">
+        <Link to="/" className="logo" aria-label="Daan Hertveldt, home">
           DH
         </Link>
 
