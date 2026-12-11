@@ -6,7 +6,7 @@ import { MoonIcon, SunIcon } from './Icons.jsx';
 const links = [
   { label: 'Home', to: '/#home', section: 'home' },
   { label: 'About', to: '/#about', section: 'about' },
-  { label: 'Projects', to: '/#projects', section: 'projects' },
+  { label: 'Projects', to: '/projects' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contact', to: '/#contact', section: 'contact' },
 ];

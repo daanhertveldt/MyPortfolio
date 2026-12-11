@@ -691,6 +691,17 @@ section {
     border: 1px solid rgba(96, 165, 250, 0.18);
 }
 
+/* ===== Latest blog posts + "view all" buttons on the homepage ===== */
+.section-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-md);
+}
+
+.contact {
+    background-color: var(--bg-secondary);
+}
+
 /* ===== Contact Section ===== */
 .contact-description {
     text-align: center;

@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router';
 import Reveal from '../components/Reveal.jsx';
+import BlogCard from '../components/BlogCard.jsx';
 import { posts } from '../data/blog.js';
 
 export default function Blog() {
   useEffect(() => {
     document.title = 'Blog - Daan Hertveldt';
+    return () => {
+      document.title = 'Daan Hertveldt - AI Engineer Student';
+    };
   }, []);
 
   return (
@@ -21,17 +24,8 @@ export default function Blog() {
         <div className="container">
           <div className="blog-grid">
             {posts.map((post, i) => (
-              <Reveal key={post.slug} delay={i * 100}>
-                <article className="blog-card">
-                  <div className="blog-card-content">
-                    <h3>{post.title}</h3>
-                    <span className="blog-date">{post.date}</span>
-                    <p className="blog-excerpt">{post.excerpt}</p>
-                    <Link to={`/blog/${post.slug}`} className="blog-link">
-                      Read more →
-                    </Link>
-                  </div>
-                </article>
+              <Reveal key={post.slug} delay={(i % 3) * 100}>
+                <BlogCard post={post} />
               </Reveal>
             ))}
           </div>

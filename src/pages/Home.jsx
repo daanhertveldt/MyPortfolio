@@ -2,8 +2,13 @@ import { Link } from 'react-router';
 import Reveal from '../components/Reveal.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import Skills from '../components/Skills.jsx';
+import BlogCard from '../components/BlogCard.jsx';
 import { LinkedInIcon } from '../components/Icons.jsx';
 import { projects } from '../data/projects.jsx';
+import { posts } from '../data/blog.js';
+
+// How many of the newest projects and blog posts the homepage shows.
+const LATEST_COUNT = 2;
 
 const highlights = [
   { title: 'Education', text: 'MCT Howest Kortrijk' },
@@ -85,15 +90,41 @@ export default function Home() {
       <section id="projects" className="projects">
         <div className="container">
           <Reveal as="h2" className="section-title">
-            Featured Projects
+            Latest Projects
           </Reveal>
           <div className="projects-grid">
-            {projects.map((project, i) => (
+            {projects.slice(0, LATEST_COUNT).map((project, i) => (
               <Reveal key={project.title} delay={(i % 2) * 120}>
                 <ProjectCard project={project} />
               </Reveal>
             ))}
           </div>
+          <Reveal className="section-cta">
+            <Link to="/projects" className="btn btn-secondary">
+              View all projects →
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Latest blog posts */}
+      <section id="blog" className="latest-blog">
+        <div className="container">
+          <Reveal as="h2" className="section-title">
+            Latest Blog Posts
+          </Reveal>
+          <div className="blog-grid">
+            {posts.slice(0, LATEST_COUNT).map((post, i) => (
+              <Reveal key={post.slug} delay={i * 120}>
+                <BlogCard post={post} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="section-cta">
+            <Link to="/blog" className="btn btn-secondary">
+              View all blog posts →
+            </Link>
+          </Reveal>
         </div>
       </section>
 
