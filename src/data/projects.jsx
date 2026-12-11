@@ -1,11 +1,21 @@
 // Projects, newest first. The homepage shows the first 2; /projects shows all of them.
 // To add a project: put an image in public/images/projects/ and add an object below.
 // `github` is optional; leave it out if the repo isn't public.
+// `video` is optional: put an mp4 in public/videos/ and a "Watch demo" button appears on the card.
+
+// Background music in the demo videos (CC BY 4.0 requires this credit).
+const BRAG_MUSIC_CREDIT = {
+  text: 'Music: "Happy Beats / Business Moves" by ende.app',
+  license: 'CC BY 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+};
 
 export const projects = [
   {
     title: 'RoyalBot: A Family Tree AI Chatbot',
-    image: 'images/projects/royalbot.jpg',
+    image: 'images/projects/royalbot.png',
+    video: 'videos/royalbot-video.mp4',
+    videoCredit: BRAG_MUSIC_CREDIT,
     description:
       "Final project for the Generative AI course, built together with a fellow student. RoyalBot answers questions about the Belgian royal family without relying on the language model's memory: family relations come from a knowledge graph built from Wikidata, and background stories come from Wikipedia through hybrid RAG search with a reranker. A gpt-4.1-mini agent uses four custom MCP servers as tools, and a name check verifies every name and year in an answer against the tool results, giving 0 made-up facts and about 95% correct answers in our evaluation. It can also create labelled, artistic portraits of family members with FLUX diffusion models, all shown in a Streamlit chat with an interactive family tree.",
     tags: [
@@ -23,6 +33,8 @@ export const projects = [
   {
     title: 'SjotBot: A Football AI Coachbot',
     image: 'images/projects/sjotbot.jpg',
+    video: 'videos/SjotBot.mp4',
+    videoCredit: BRAG_MUSIC_CREDIT,
     github: 'https://github.com/HertveldtDaan/SjotBot-AI-Voetbal-Coach',
     description:
       'An AI-powered pedagogical assistant developed for beginner football coaches in collaboration with Sport Vlaanderen and Voetbal Vlaanderen. Instead of providing ready-made drills, SjotBot acts as a digital assistant that encourages coaches to critically reflect on their training sessions based on four key pillars: fun, activity level, individual attention, and learning outcomes.',

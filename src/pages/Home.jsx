@@ -11,7 +11,7 @@ const LATEST_COUNT = 2;
 
 const highlights = [
   { title: 'Education', text: 'MCT Howest Kortrijk' },
-  { title: 'Focus', text: 'Artificial Intelligence & Data Science' },
+  { title: 'Focus', text: 'Applied AI & Data Science ' },
   { title: 'Interests', text: 'Football & Physiotherapy' },
 ];
 
@@ -64,9 +64,8 @@ export default function Home() {
                 my technical pursuits.
               </p>
               <p>
-                I believe in continuous learning and staying at the forefront of AI innovation. My goal is to bridge the
-                gap between cutting-edge AI research and practical applications that benefit people's everyday
-                experiences.
+                I believe in continuous learning and keeping up with how AI keeps evolving. My goal is to turn AI into
+                tools that solve real problems people run into every day.
               </p>
             </Reveal>
             <div className="about-highlights">

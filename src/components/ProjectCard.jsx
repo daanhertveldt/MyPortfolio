@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import { GitHubIcon } from './Icons.jsx';
+import VideoModal from './VideoModal.jsx';
+
+function PlayIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" />
+    </svg>
+  );
+}
 
 export default function ProjectCard({ project }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const { title, image, github, description, tags } = project;
+  const [videoOpen, setVideoOpen] = useState(false);
+  const { title, image, github, video, videoCredit, description, tags } = project;
 
   return (
     <article className="project-card">
@@ -32,6 +42,12 @@ export default function ProjectCard({ project }) {
         )}
       </div>
       <p className="project-description">{description}</p>
+      {video && (
+        <button className="btn btn-secondary btn-icon btn-small project-demo-btn" onClick={() => setVideoOpen(true)}>
+          <PlayIcon />
+          Watch demo
+        </button>
+      )}
       <div className="project-tags">
         {tags.map((tag) => (
           <span key={tag} className="tag">
@@ -39,6 +55,7 @@ export default function ProjectCard({ project }) {
           </span>
         ))}
       </div>
+      {video && <VideoModal src={video} title={title} credit={videoCredit} open={videoOpen} onClose={() => setVideoOpen(false)} />}
     </article>
   );
 }
