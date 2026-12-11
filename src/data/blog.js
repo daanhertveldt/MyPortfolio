@@ -2,11 +2,21 @@
 // To add a post: write its body as HTML in src/content/blog/<slug>.html and add an entry below.
 // The post will be available at /blog/<slug>.
 
+import metasMuse from '../content/blog/metas-muse-and-the-ai-revolution.html?raw';
 import aiInSports from '../content/blog/ai-in-sports-performance.html?raw';
 import whyAiEngineering from '../content/blog/why-i-chose-ai-engineering.html?raw';
 import aiInHealthcare from '../content/blog/ai-in-healthcare-and-physiotherapy.html?raw';
 
 export const posts = [
+  {
+    slug: 'metas-muse-and-the-ai-revolution',
+    title: "Meta's Muse and the AI revolution most people haven't noticed yet",
+    date: 'December 11, 2026',
+    readTime: '3 min read',
+    excerpt:
+      "Meta launched its AI agent Muse in Belgium, and suddenly everyone noticed what agents can do. Why I think most people still underestimate this revolution, and why I'm sceptical about handing Meta even more of our data.",
+    content: metasMuse,
+  },
   {
     slug: 'ai-in-sports-performance',
     legacyFile: 'blog-post-2.html',

@@ -43,7 +43,7 @@ export default function App() {
           {/* Old URLs from the plain-HTML version keep working */}
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/blog.html" element={<Navigate to="/blog" replace />} />
-          {posts.map((p) => (
+          {posts.filter((p) => p.legacyFile).map((p) => (
             <Route key={p.slug} path={`/${p.legacyFile}`} element={<Navigate to={`/blog/${p.slug}`} replace />} />
           ))}
 
