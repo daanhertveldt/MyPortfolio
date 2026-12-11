@@ -10,6 +10,7 @@ export const skillCategories = [
       { name: 'Scikit-learn', icon: 'devicon:scikitlearn' },
       { name: 'TensorFlow', icon: 'devicon:tensorflow' },
       { name: 'Keras', icon: 'devicon:keras' },
+      { name: 'PyTorch', icon: 'devicon:pytorch' },
       { name: 'Data Science', icon: 'mdi:chart-line' },
       { name: 'NumPy & Pandas', icon: 'devicon:numpy' },
       { name: 'Jupyter Notebook', icon: 'devicon:jupyter' },

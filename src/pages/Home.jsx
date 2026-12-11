@@ -1,10 +1,9 @@
 import { Link } from 'react-router';
 import Reveal from '../components/Reveal.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import SkillIcon from '../components/SkillIcon.jsx';
+import Skills from '../components/Skills.jsx';
 import { LinkedInIcon } from '../components/Icons.jsx';
 import { projects } from '../data/projects.jsx';
-import { skillCategories } from '../data/skills.js';
 
 const highlights = [
   { title: 'Education', text: 'MCT Howest Kortrijk' },
@@ -80,31 +79,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Skills */}
-      <section id="skills" className="skills">
-        <div className="container">
-          <Reveal as="h2" className="section-title">
-            Skills &amp; Technologies
-          </Reveal>
-          {skillCategories.map((category) => (
-            <div key={category.title} className="skill-category">
-              <Reveal as="h3" className="skill-category-title">
-                {category.title}
-              </Reveal>
-              <div className="skills-grid">
-                {category.skills.map((skill, i) => (
-                  <Reveal key={skill.name} delay={i * 60}>
-                    <div className="skill-card">
-                      <SkillIcon icon={skill.icon} label={skill.name} />
-                      <h3>{skill.name}</h3>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Skills />
 
       {/* Projects */}
       <section id="projects" className="projects">
