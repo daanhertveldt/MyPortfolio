@@ -1,0 +1,56 @@
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import Home from './pages/Home.jsx';
+import Blog from './pages/Blog.jsx';
+import BlogPost from './pages/BlogPost.jsx';
+import NotFound from './pages/NotFound.jsx';
+import { posts } from './data/blog.js';
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      // Wait a frame so the target section exists after a page change.
+      requestAnimationFrame(() => {
+        const el = document.getElementById(hash.slice(1));
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollManager />
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+
+          {/* Old URLs from the plain-HTML version keep working */}
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
+          <Route path="/blog.html" element={<Navigate to="/blog" replace />} />
+          {posts.map((p) => (
+            <Route key={p.slug} path={`/${p.legacyFile}`} element={<Navigate to={`/blog/${p.slug}`} replace />} />
+          ))}
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+}
