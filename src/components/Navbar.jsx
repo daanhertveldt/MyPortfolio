@@ -47,7 +47,7 @@ export default function Navbar() {
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          <span className="theme-toggle-icon">{theme === 'dark' ? <SunIcon /> : <MoonIcon />}</span>
+          <span className="theme-toggle-icon" key={theme}>{theme === 'dark' ? <SunIcon /> : <MoonIcon />}</span>
         </button>
         <button
           className={`hamburger ${open ? 'active' : ''}`}

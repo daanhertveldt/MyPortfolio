@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { getPost, posts } from '../data/blog.js';
 import NotFound from './NotFound.jsx';
+import ReadingProgress from '../components/ReadingProgress.jsx';
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -21,6 +22,7 @@ export default function BlogPost() {
 
   return (
     <article className="article">
+      <ReadingProgress />
       <div className="article-column">
         <p className="article-back">
           <Link to="/blog">All posts</Link>

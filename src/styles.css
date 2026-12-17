@@ -260,16 +260,31 @@ strong {
 }
 
 .nav-link {
+    position: relative;
     display: block;
     padding: 0.4rem 0;
     font-size: var(--step-0);
     font-weight: 500;
     text-decoration: none;
-    border-bottom: 2px solid transparent;
 }
 
-.nav-link.active {
-    border-bottom-color: var(--accent-line);
+/* Amber line that grows in from the left on hover, and stays under the current page */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--accent-line);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
 }
 
 .theme-toggle,
@@ -292,6 +307,22 @@ strong {
 
 .theme-toggle-icon {
     display: flex;
+    animation: icon-turn 0.4s ease;
+}
+
+@keyframes icon-turn {
+    from {
+        transform: rotate(-90deg);
+        opacity: 0;
+    }
+}
+
+/* Only while switching themes: blend the colours instead of jumping */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
 }
 
 .hamburger {
@@ -412,6 +443,14 @@ strong {
     grid-column: 9 / span 4;
     align-self: start;
     margin-top: 0.5rem;
+    animation: portrait-in 0.8s ease 0.45s both; /* right after the name settles */
+}
+
+@keyframes portrait-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }
 
 .hero-portrait img {
@@ -905,6 +944,18 @@ main > .section:last-child {
 }
 
 /* ----- Blog article: a reading column ----- */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 150;
+    height: 3px;
+    background-color: var(--accent-line);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
 .article {
     padding-block: clamp(2rem, 6vw, 4rem) clamp(3rem, 8vw, 6rem);
 }
@@ -1184,11 +1235,17 @@ main > .section:last-child {
         padding: 0.5rem var(--gutter) 1rem;
         background-color: var(--bg);
         border-bottom: 1px solid var(--line);
-        display: none;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-0.5rem);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
     }
 
     .nav-menu.active {
-        display: flex;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .nav-link {
@@ -1202,8 +1259,11 @@ main > .section:last-child {
     }
 
     .nav-link.active {
-        border-bottom-color: var(--line);
         color: var(--accent);
+    }
+
+    .nav-link::after {
+        display: none;
     }
 
     .nav-container {
