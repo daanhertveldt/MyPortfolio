@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { GitHubIcon } from './Icons.jsx';
+import ImageLightbox from './ImageLightbox.jsx';
 
 // A featured project on the homepage: image, short description, tech and links.
-// The whole card links to the full write-up on the projects page.
+// The title and "Read more" link to the full write-up on the projects page; a click on the image enlarges it.
 export default function ProjectCard({ project }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [imageOpen, setImageOpen] = useState(false);
   const { id, title, subtitle, context, image, github, lede, tags } = project;
   const detailUrl = `/projects#${id}`;
 
@@ -13,13 +15,28 @@ export default function ProjectCard({ project }) {
     <article className="project-card">
       {image && !imageFailed && (
         <figure className="case-media">
-          <img
-            src={`${import.meta.env.BASE_URL}${image}`}
-            alt={`Screenshot of ${title}`}
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
+          <button
+            type="button"
+            className="zoomable"
+            onClick={() => setImageOpen(true)}
+            aria-label={`Enlarge screenshot of ${title}`}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${image}`}
+              alt={`Screenshot of ${title}`}
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+            />
+          </button>
         </figure>
+      )}
+      {image && (
+        <ImageLightbox
+          src={`${import.meta.env.BASE_URL}${image}`}
+          alt={`Screenshot of ${title}`}
+          open={imageOpen}
+          onClose={() => setImageOpen(false)}
+        />
       )}
       <div className="case-body">
         {context && <p className="case-context">{context}</p>}

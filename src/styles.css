@@ -575,8 +575,7 @@ main > .section:last-child {
 
 .case-media {
     background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: 8px;
     overflow: hidden;
 }
 
@@ -688,8 +687,6 @@ main > .section:last-child {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: top left;
-    border: 1px solid var(--line);
-    border-radius: 2px;
 }
 
 .project-row-title {
@@ -768,10 +765,6 @@ main > .section:last-child {
     transition: transform 0.3s ease;
 }
 
-.project-card:hover .case-media img {
-    transform: scale(1.02);
-}
-
 .project-card .case-title {
     font-size: var(--step-3);
 }
@@ -780,14 +773,7 @@ main > .section:last-child {
     text-decoration: none;
 }
 
-/* The title link covers the whole card, so the card is clickable */
-.project-card .case-title a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-}
-
-.project-card:hover .case-title a {
+.project-card .case-title a:hover {
     text-decoration: underline;
     text-decoration-color: var(--accent-line);
     text-decoration-thickness: 2px;
@@ -795,12 +781,6 @@ main > .section:last-child {
 
 .project-card .tech-list {
     margin-top: 0.9rem;
-}
-
-/* Links inside the card stay clickable above the covering title link */
-.project-card .case-actions {
-    position: relative;
-    z-index: 1;
 }
 
 .section-more .button {
@@ -1117,6 +1097,92 @@ main > .section:last-child {
 
 .footer-links a:hover {
     color: var(--accent);
+}
+
+/* ----- Click a project screenshot to enlarge it ----- */
+.zoomable {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.zoomable img {
+    transition: transform 0.3s ease;
+}
+
+.zoomable:hover img {
+    transform: scale(1.02);
+}
+
+.project-row-zoom {
+    align-self: start;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.lightbox {
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+}
+
+.lightbox::backdrop {
+    background: rgba(8, 14, 11, 0.88);
+}
+
+.lightbox[open] {
+    animation: lightbox-in 0.2s ease;
+}
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+
+.lightbox-inner {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 3.5rem 1rem 1.5rem;
+    cursor: zoom-out;
+}
+
+.lightbox-inner img {
+    max-width: min(1400px, 100%);
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgba(231, 236, 230, 0.4);
+    border-radius: 2px;
+    background: transparent;
+    color: #e7ece6;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    border-color: #e8b04a;
+    color: #e8b04a;
 }
 
 /* ----- Video pop-up ----- */

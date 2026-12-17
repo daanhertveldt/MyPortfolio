@@ -1,21 +1,38 @@
 import { useState } from 'react';
 import { GitHubIcon } from './Icons.jsx';
+import ImageLightbox from './ImageLightbox.jsx';
 
 // A smaller project, shown as one row in a list.
 export default function ProjectRow({ project, showImage = false }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [imageOpen, setImageOpen] = useState(false);
   const { id, title, subtitle, role, image, github, description, tags } = project;
 
   return (
     <li className={`project-row ${showImage ? 'has-image' : ''}`} id={id}>
       {showImage && image && !imageFailed && (
-        <img
-          className="project-row-image"
-          src={`${import.meta.env.BASE_URL}${image}`}
-          alt={`Screenshot of ${title}`}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-        />
+        <>
+          <button
+            type="button"
+            className="zoomable project-row-zoom"
+            onClick={() => setImageOpen(true)}
+            aria-label={`Enlarge screenshot of ${title}`}
+          >
+            <img
+              className="project-row-image"
+              src={`${import.meta.env.BASE_URL}${image}`}
+              alt={`Screenshot of ${title}`}
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+            />
+          </button>
+          <ImageLightbox
+            src={`${import.meta.env.BASE_URL}${image}`}
+            alt={`Screenshot of ${title}`}
+            open={imageOpen}
+            onClose={() => setImageOpen(false)}
+          />
+        </>
       )}
       <div className="project-row-main">
         <h3 className="project-row-title">
