@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-import Reveal from '../components/Reveal.jsx';
-import BlogCard from '../components/BlogCard.jsx';
+import PostList from '../components/PostList.jsx';
 import { posts } from '../data/blog.js';
 
 export default function Blog() {
@@ -12,25 +11,14 @@ export default function Blog() {
   }, []);
 
   return (
-    <>
-      <section className="hero page-hero">
-        <div className="container page-hero-content">
-          <h1 className="hero-title">Blog</h1>
-          <p className="hero-tagline">Thoughts on AI, technology, and other things</p>
-        </div>
-      </section>
-
-      <section className="projects">
-        <div className="container">
-          <div className="blog-grid">
-            {posts.map((post, i) => (
-              <Reveal key={post.slug} delay={(i % 3) * 100}>
-                <BlogCard post={post} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+    <div className="page">
+      <header className="container page-head">
+        <h1>Blog</h1>
+        <p className="page-lede">Thoughts on AI, technology, and other things</p>
+      </header>
+      <div className="container">
+        <PostList posts={posts} headingLevel={2} />
+      </div>
+    </div>
   );
 }
