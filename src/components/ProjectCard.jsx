@@ -1,61 +1,51 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { GitHubIcon } from './Icons.jsx';
-import VideoModal from './VideoModal.jsx';
 
-function PlayIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" />
-    </svg>
-  );
-}
-
+// A featured project on the homepage: image, short description, tech and links.
+// The whole card links to the full write-up on the projects page.
 export default function ProjectCard({ project }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
-  const { title, image, github, video, videoCredit, description, tags } = project;
+  const { id, title, subtitle, context, image, github, lede, tags } = project;
+  const detailUrl = `/projects#${id}`;
 
   return (
     <article className="project-card">
       {image && !imageFailed && (
-        <div className="project-image">
+        <figure className="case-media">
           <img
             src={`${import.meta.env.BASE_URL}${image}`}
-            alt={title}
+            alt={`Screenshot of ${title}`}
             loading="lazy"
             onError={() => setImageFailed(true)}
           />
-        </div>
+        </figure>
       )}
-      <div className="project-header">
-        <h3>{title}</h3>
-        {github && (
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link"
-            aria-label={`${title} on GitHub`}
-          >
-            <GitHubIcon />
-          </a>
-        )}
+      <div className="case-body">
+        {context && <p className="case-context">{context}</p>}
+        <h3 className="case-title">
+          <Link to={detailUrl}>{title}</Link>
+          {subtitle && <span className="case-subtitle">{subtitle}</span>}
+        </h3>
+        <p className="case-lede">{lede}</p>
+        <p className="tech-list">{tags.join(', ')}</p>
+        <p className="case-actions">
+          <Link to={detailUrl} className="text-button" aria-label={`Read more about ${title}`}>
+            Read more
+          </Link>
+          {github && (
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-button"
+              aria-label={`Code for ${title} on GitHub`}
+            >
+              <GitHubIcon size={16} /> Code on GitHub
+            </a>
+          )}
+        </p>
       </div>
-      <p className="project-description">{description}</p>
-      {video && (
-        <button className="btn btn-secondary btn-icon btn-small project-demo-btn" onClick={() => setVideoOpen(true)}>
-          <PlayIcon />
-          Watch demo
-        </button>
-      )}
-      <div className="project-tags">
-        {tags.map((tag) => (
-          <span key={tag} className="tag">
-            {tag}
-          </span>
-        ))}
-      </div>
-      {video && <VideoModal src={video} title={title} credit={videoCredit} open={videoOpen} onClose={() => setVideoOpen(false)} />}
     </article>
   );
 }

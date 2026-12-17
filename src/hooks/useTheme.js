@@ -20,6 +20,10 @@ export function useTheme() {
   }, []);
 
   const toggle = useCallback(() => {
+    // Let the colours blend into each other for a moment while the theme changes.
+    const root = document.documentElement;
+    root.classList.add('theme-transition');
+    window.setTimeout(() => root.classList.remove('theme-transition'), 400);
     setTheme((t) => {
       const next = t === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', next);

@@ -19,7 +19,7 @@ function ScrollManager() {
       requestAnimationFrame(() => {
         const el = document.getElementById(hash.slice(1));
         if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - 72;
+          const top = el.getBoundingClientRect().top + window.scrollY - 80;
           window.scrollTo({ top, behavior: 'smooth' });
         }
       });
@@ -35,8 +35,11 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />

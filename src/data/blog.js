@@ -12,6 +12,7 @@ export const posts = [
     slug: 'metas-muse-and-the-ai-revolution',
     title: "Meta's Muse and the AI revolution most people haven't noticed yet",
     date: 'December 11, 2026',
+    isoDate: '2026-12-11',
     readTime: '3 min read',
     excerpt:
       "Meta launched its AI agent Muse in Belgium, and suddenly everyone noticed what agents can do. Why I think most people still underestimate this revolution, and why I'm sceptical about handing Meta even more of our data.",
@@ -22,9 +23,10 @@ export const posts = [
     legacyFile: 'blog-post-2.html',
     title: 'Why AI in Sports Performance Fascinates Me',
     date: 'January 28, 2026',
+    isoDate: '2026-01-28',
     readTime: '7 min read',
     excerpt:
-      'Exploring how artificial intelligence is revolutionizing sports analytics and athlete performance optimization. From injury prevention to tactical analysis, AI is changing the game.',
+      'How clubs use AI for load management, injury prediction and tactical analysis, and where it still falls short.',
     content: aiInSports,
   },
   {
@@ -32,9 +34,10 @@ export const posts = [
     legacyFile: 'blog-post-4.html',
     title: 'Why I Chose AI Engineering',
     date: 'December 20, 2025',
+    isoDate: '2025-12-20',
     readTime: '5 min read',
     excerpt:
-      'The story behind my decision to pursue AI engineering at MCT Howest Kortrijk. What drives my passion for machine learning and what I hope to achieve in this field.',
+      'Why I picked AI Engineering at MCT Howest Kortrijk, and what I want to do with it.',
     content: whyAiEngineering,
   },
   {
@@ -42,9 +45,10 @@ export const posts = [
     legacyFile: 'blog-post-6.html',
     title: 'How I See AI Shaping Healthcare and Physiotherapy',
     date: 'November 18, 2025',
+    isoDate: '2025-11-18',
     readTime: '9 min read',
     excerpt:
-      'How artificial intelligence is transforming healthcare and rehabilitation. Exploring AI applications in diagnosis, treatment planning, and personalized physiotherapy programs.',
+      'Where AI already helps in diagnosis and rehabilitation, and what it could mean for physiotherapy.',
     content: aiInHealthcare,
   },
 ];

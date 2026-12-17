@@ -1,128 +1,122 @@
 import { Link } from 'react-router';
-import Reveal from '../components/Reveal.jsx';
+import SectionHead from '../components/SectionHead.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import Skills from '../components/Skills.jsx';
-import BlogCard from '../components/BlogCard.jsx';
-import { projects } from '../data/projects.jsx';
+import Stack from '../components/Stack.jsx';
+import PostList from '../components/PostList.jsx';
+import { featuredProjects } from '../data/projects.jsx';
 import { posts } from '../data/blog.js';
+import { useSectionReveal } from '../hooks/useSectionReveal.js';
 
-// How many of the newest projects and blog posts the homepage shows.
-const LATEST_COUNT = 2;
+// How many of the newest blog posts the homepage shows.
+const LATEST_POSTS = 3;
 
-const highlights = [
-  { title: 'Education', text: 'MCT Howest Kortrijk' },
-  { title: 'Focus', text: 'Applied AI & Data Science ' },
-  { title: 'Interests', text: 'Football & Physiotherapy' },
+const facts = [
+  ['Studies', 'AI Engineering at MCT Howest Kortrijk'],
+  ['Internship', 'Delaware, Digital Workplace team, February to June 2027'],
+  ['Focus', 'Applied AI and data science'],
+  ['Outside of work', 'Football and physiotherapy'],
 ];
 
 export default function Home() {
+  useSectionReveal();
+
   return (
     <>
-      {/* Hero */}
-      <section id="home" className="hero">
-        <div className="container hero-container">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              Hi, I'm <span className="highlight">Daan Hertveldt</span>
+      <section className="hero" aria-labelledby="hero-name">
+        <div className="container hero-grid">
+          <div className="hero-text">
+            <h1 id="hero-name" className="hero-name">
+              <span className="hero-greeting">Hi, I'm</span> <span>Daan</span> <span>Hertveldt</span>
             </h1>
-            <h2 className="hero-subtitle">AI Engineer Student</h2>
-            <p className="hero-tagline">Building AI solutions that make a real impact on everyday life</p>
-            <div className="hero-buttons">
-              <Link to="/projects" className="btn btn-primary">
-                View Projects
+            <p className="hero-role">AI Engineering student at MCT Howest Kortrijk</p>
+            <p className="hero-lede">Building AI solutions that make a real impact on everyday life</p>
+            <p className="hero-links">
+              <Link to="/projects" className="button">
+                See my projects
               </Link>
-              <Link to="/contact" className="btn btn-secondary">
-                Get in Touch
+              <Link to="/contact" className="text-button">
+                Contact me
               </Link>
-            </div>
+            </p>
           </div>
-          <div className="hero-image">
-            <div className="avatar">
-              <img src={`${import.meta.env.BASE_URL}images/profile.jpg`} alt="Daan Hertveldt" className="profile-img" />
+          <figure className="hero-portrait">
+            <img
+              src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+              alt="Portrait of Daan Hertveldt"
+              width="600"
+              height="800"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="about">
+        <div className="container section-grid">
+          <SectionHead id="about" title="About" />
+          <div className="section-body about">
+            <div className="prose">
+              <p>
+                I study AI Engineering at <strong>MCT Howest Kortrijk</strong>. Most of my projects combine a language
+                model with something that keeps it honest: a knowledge graph, a vector database, or a coach's own
+                judgement.
+              </p>
+              <p>
+                Outside of class I play football, and I'm interested in physiotherapy: how the body handles load,
+                injury and recovery. That's where I want to use AI. SjotBot and AeroCap are my first steps in that
+                direction.
+              </p>
+              <p>From February to June 2027 I'm an intern in the Digital Workplace team at Delaware.</p>
             </div>
+            <dl className="facts">
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className="about">
-        <div className="container">
-          <Reveal as="h2" className="section-title">
-            About Me
-          </Reveal>
-          <div className="about-content">
-            <Reveal className="about-text">
-              <p>
-                I'm a passionate AI Engineering student at <strong>MCT Howest Kortrijk</strong>, where I'm diving deep
-                into the world of machine learning and deep learning. My journey in AI is driven by a desire to create
-                intelligent solutions that can transform how we interact with technology in our daily lives.
-              </p>
-              <p>
-                Beyond coding and algorithms, I have a keen interest in understanding the human body and performance
-                optimization. I'm fascinated by physiotherapy and how technology can enhance physical well-being. When
-                I'm not working on AI projects, you'll find me on the football field, combining my love for sports with
-                my technical pursuits.
-              </p>
-              <p>
-                I believe in continuous learning and keeping up with how AI keeps evolving. My goal is to turn AI into
-                tools that solve real problems people run into every day.
-              </p>
-            </Reveal>
-            <div className="about-highlights">
-              {highlights.map((h, i) => (
-                <Reveal key={h.title} delay={i * 100}>
-                  <div className="highlight-card">
-                    <h3>{h.title}</h3>
-                    <p>{h.text}</p>
-                  </div>
-                </Reveal>
+      <section className="section" aria-labelledby="projects">
+        <div className="container section-grid">
+          <SectionHead id="projects" title="Projects" />
+          <div className="section-body">
+            <div className="project-cards">
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
+            <p className="section-more">
+              <Link to="/projects" className="button">
+                See all projects
+              </Link>
+            </p>
           </div>
         </div>
       </section>
 
-      <Skills />
-
-      {/* Projects */}
-      <section id="projects" className="projects">
-        <div className="container">
-          <Reveal as="h2" className="section-title">
-            Latest Projects
-          </Reveal>
-          <div className="projects-grid">
-            {projects.slice(0, LATEST_COUNT).map((project, i) => (
-              <Reveal key={project.title} delay={(i % 2) * 120}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
+      <section className="section" aria-labelledby="skills">
+        <div className="container section-grid">
+          <SectionHead id="skills" title="Stack" />
+          <div className="section-body">
+            <Stack />
           </div>
-          <Reveal className="section-cta">
-            <Link to="/projects" className="btn btn-secondary">
-              View all projects →
-            </Link>
-          </Reveal>
         </div>
       </section>
 
-      {/* Latest blog posts */}
-      <section id="blog" className="latest-blog">
-        <div className="container">
-          <Reveal as="h2" className="section-title">
-            Latest Blog Posts
-          </Reveal>
-          <div className="blog-grid">
-            {posts.slice(0, LATEST_COUNT).map((post, i) => (
-              <Reveal key={post.slug} delay={i * 120}>
-                <BlogCard post={post} />
-              </Reveal>
-            ))}
+      <section className="section" aria-labelledby="blog">
+        <div className="container section-grid">
+          <SectionHead id="blog" title="Blog" />
+          <div className="section-body">
+            <PostList posts={posts.slice(0, LATEST_POSTS)} />
+            <p className="section-more">
+              <Link to="/blog" className="text-button">
+                All {posts.length} posts
+              </Link>
+            </p>
           </div>
-          <Reveal className="section-cta">
-            <Link to="/blog" className="btn btn-secondary">
-              View all blog posts →
-            </Link>
-          </Reveal>
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import Reveal from '../components/Reveal.jsx';
-import ProjectCard from '../components/ProjectCard.jsx';
-import { projects } from '../data/projects.jsx';
+import ProjectCase from '../components/ProjectCase.jsx';
+import ProjectRow from '../components/ProjectRow.jsx';
+import { featuredProjects, otherProjects } from '../data/projects.jsx';
 
 export default function Projects() {
   useEffect(() => {
@@ -12,25 +12,35 @@ export default function Projects() {
   }, []);
 
   return (
-    <>
-      <section className="hero page-hero">
-        <div className="container page-hero-content">
-          <h1 className="hero-title">Projects</h1>
-          <p className="hero-tagline">Everything I've built, from AI chatbots to smart hardware</p>
+    <div className="page">
+      <header className="container page-head">
+        <h1>Projects</h1>
+        <p className="page-lede">
+          Everything I've built, from AI chatbots to smart hardware.
+        </p>
+      </header>
+
+      <section className="container" aria-labelledby="case-studies">
+        <h2 id="case-studies" className="subhead">
+          Highlighted projects
+        </h2>
+        <div className="cases">
+          {featuredProjects.map((project) => (
+            <ProjectCase key={project.id} project={project} />
+          ))}
         </div>
       </section>
 
-      <section className="projects">
-        <div className="container">
-          <div className="projects-grid">
-            {projects.map((project, i) => (
-              <Reveal key={project.title} delay={(i % 2) * 120}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <section className="container" aria-labelledby="other-projects">
+        <h2 id="other-projects" className="subhead">
+          Other projects
+        </h2>
+        <ul className="project-rows">
+          {otherProjects.map((project) => (
+            <ProjectRow key={project.id} project={project} showImage />
+          ))}
+        </ul>
       </section>
-    </>
+    </div>
   );
 }
